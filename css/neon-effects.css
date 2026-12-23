@@ -1,0 +1,71 @@
+.camera-mark {
+  border-color: rgba(74, 222, 255, 0.4);
+  background: linear-gradient(145deg, rgba(27, 61, 93, 0.88), rgba(18, 30, 55, 0.9));
+  box-shadow:
+    0 0 0 4px rgba(22, 233, 241, 0.055),
+    0 0 24px rgba(22, 233, 241, 0.16),
+    inset 0 1px 0 rgba(224, 252, 255, 0.13);
+}
+
+.camera-mark svg .camera-mark__shape,
+.camera-mark svg .camera-mark__lens {
+  fill: url("#camera-icon-gradient");
+}
+
+.camera-mark svg {
+  filter: drop-shadow(0 0 8px rgba(67, 220, 255, 0.5));
+}
+
+.live-pill {
+  border-color: rgba(255, 94, 103, 0.4);
+  background: rgba(105, 28, 41, 0.32);
+  box-shadow: 0 0 16px rgba(255, 64, 89, 0.11);
+  color: #ff858a;
+}
+
+.live-pill span {
+  background: #ff555f;
+  box-shadow: 0 0 10px rgba(255, 85, 95, 0.82);
+}
+
+.invite-title__accent {
+  background: linear-gradient(95deg, #f8fbff 8%, #aaf8ff 58%, #6bd8fa 100%);
+  background-clip: text;
+  color: #8beafb;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.join-button {
+  border: 1px solid rgba(163, 255, 255, 0.26);
+  background: linear-gradient(105deg, #18dce9 0%, #25f4ed 58%, #38e4f5 100%);
+  box-shadow:
+    0 0 26px rgba(19, 233, 235, 0.32),
+    0 8px 26px rgba(0, 213, 230, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  color: #09202b;
+}
+
+.join-button:hover {
+  transform: translateY(-2px) scale(1.025);
+  box-shadow:
+    0 0 35px rgba(19, 233, 235, 0.47),
+    0 10px 29px rgba(0, 213, 230, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  filter: brightness(1.08);
+}
+
+.join-button:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.participant-status__avatar {
+  border-color: rgba(118, 237, 255, 0.44);
+  background: linear-gradient(135deg, #28cee5, #6476db);
+  box-shadow: 0 0 12px rgba(40, 206, 229, 0.2);
+  color: #fff;
+}
+
+.page-note__dot {
+  box-shadow: 0 0 9px rgba(59, 210, 177, 0.55);
+}

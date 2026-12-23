@@ -1,0 +1,28 @@
+.invite-card {
+  border: 1px solid rgba(120, 190, 255, 0.18);
+  border-radius: 24px;
+  background-color: rgba(12, 22, 42, 0.78);
+  background-image:
+    linear-gradient(rgba(147, 177, 218, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(147, 177, 218, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  box-shadow:
+    0 28px 90px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(206, 239, 255, 0.1),
+    0 0 44px rgba(31, 126, 181, 0.08);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(18px) saturate(135%);
+}
+
+.invite-card::before {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 12%;
+  left: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(151, 231, 255, 0.6), transparent);
+  box-shadow: 0 0 12px rgba(84, 204, 247, 0.3);
+  content: "";
+  pointer-events: none;
+}

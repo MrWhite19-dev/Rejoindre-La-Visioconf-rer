@@ -1,0 +1,119 @@
+@keyframes ambient-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(12px, -10px, 0);
+  }
+}
+
+@keyframes card-entrance {
+  from {
+    transform: translateY(12px) scale(0.985);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes camera-pulse {
+  0%,
+  100% {
+    border-color: rgba(74, 222, 255, 0.38);
+    box-shadow:
+      0 0 0 4px rgba(22, 233, 241, 0.055),
+      0 0 24px rgba(22, 233, 241, 0.16),
+      inset 0 1px 0 rgba(224, 252, 255, 0.13);
+  }
+
+  50% {
+    border-color: rgba(94, 237, 255, 0.95);
+    box-shadow:
+      0 0 0 5px rgba(22, 233, 241, 0.12),
+      0 0 38px rgba(22, 233, 241, 0.42),
+      inset 0 1px 0 rgba(224, 252, 255, 0.2);
+  }
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 10px rgba(255, 85, 95, 0.9);
+  }
+
+  50% {
+    opacity: 0.28;
+    transform: scale(0.78);
+    box-shadow: 0 0 3px rgba(255, 85, 95, 0.38);
+  }
+}
+
+@keyframes bubble-rise {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.62;
+  }
+
+  78% {
+    opacity: 0.42;
+  }
+
+  100% {
+    transform: translate3d(var(--bubble-drift), -110vh, 0);
+    opacity: 0;
+  }
+}
+
+.ambient--one {
+  animation: ambient-drift 9s ease-in-out infinite;
+}
+
+.ambient--two {
+  animation: ambient-drift 12s ease-in-out infinite reverse;
+}
+
+.invite-card {
+  animation: card-entrance 650ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.camera-mark {
+  animation: camera-pulse 2.8s ease-in-out infinite;
+}
+
+.live-pill span {
+  animation: status-pulse 1.15s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .bubble {
+    animation: bubble-rise 55s linear var(--bubble-delay) infinite !important;
+  }
+
+  .camera-mark {
+    animation: camera-pulse 6.5s ease-in-out infinite !important;
+  }
+
+  .live-pill span {
+    animation: status-pulse 3.8s ease-in-out infinite !important;
+  }
+}

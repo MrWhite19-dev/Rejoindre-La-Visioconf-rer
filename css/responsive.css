@@ -1,0 +1,44 @@
+@media (max-width: 420px) {
+  .stage {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .invite-card__content {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+}
+
+@media (max-width: 350px) {
+  .stage {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .invite-card__content {
+    min-height: 520px;
+    padding: 38px 15px 22px;
+  }
+
+}
+
+@media (max-height: 650px) {
+  .stage {
+    min-height: 100vh;
+    align-content: start;
+    padding-top: 16px;
+    padding-bottom: 44px;
+  }
+
+  .invite-card__content {
+    min-height: 510px;
+    padding-top: 30px;
+  }
+
+  .invite-card__identity {
+    margin-bottom: 17px;
+  }
+
+}
