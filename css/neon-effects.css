@@ -1,3 +1,4 @@
+/* Effet lumineux de l'icône caméra */
 .camera-mark {
   border-color: rgba(74, 222, 255, 0.4);
   background: linear-gradient(145deg, rgba(27, 61, 93, 0.88), rgba(18, 30, 55, 0.9));
@@ -16,6 +17,7 @@
   filter: drop-shadow(0 0 8px rgba(67, 220, 255, 0.5));
 }
 
+/* Indicateur rouge "en direct" */
 .live-pill {
   border-color: rgba(255, 94, 103, 0.4);
   background: rgba(105, 28, 41, 0.32);
@@ -28,6 +30,7 @@
   box-shadow: 0 0 10px rgba(255, 85, 95, 0.82);
 }
 
+/* Accent dégradé du titre */
 .invite-title__accent {
   background: linear-gradient(95deg, #f8fbff 8%, #aaf8ff 58%, #6bd8fa 100%);
   background-clip: text;
@@ -36,6 +39,7 @@
   -webkit-text-fill-color: transparent;
 }
 
+/* Bouton principal avec effet néon */
 .join-button {
   border: 1px solid rgba(163, 255, 255, 0.26);
   background: linear-gradient(105deg, #18dce9 0%, #25f4ed 58%, #38e4f5 100%);
@@ -59,6 +63,7 @@
   transform: translateY(0) scale(0.99);
 }
 
+/* Avatar du participant */
 .participant-status__avatar {
   border-color: rgba(118, 237, 255, 0.44);
   background: linear-gradient(135deg, #28cee5, #6476db);

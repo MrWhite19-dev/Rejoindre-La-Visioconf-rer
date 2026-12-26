@@ -1,3 +1,4 @@
+/* Fond général et ambiance sombre */
 .stage {
   background:
     radial-gradient(ellipse at 18% 24%, rgba(12, 72, 111, 0.26), transparent 44%),
@@ -6,6 +7,7 @@
     #060b14;
 }
 
+/* Grille fine en arrière-plan */
 .stage::before {
   position: absolute;
   z-index: -1;
@@ -22,6 +24,7 @@
   mask-image: radial-gradient(ellipse at center, #000 20%, transparent 88%);
 }
 
+/* Halo coloré flottant */
 .ambient {
   position: absolute;
   z-index: -1;
@@ -45,6 +48,7 @@
   background: #675cff;
 }
 
+/* Positionnement des particules générées par canvas */
 .particle-canvas {
   position: absolute;
   z-index: 0;
@@ -55,6 +59,7 @@
   pointer-events: none;
 }
 
+/* Champ contenant les bulles décoratives */
 .bubble-field {
   position: absolute;
   z-index: 0;
@@ -63,6 +68,7 @@
   pointer-events: none;
 }
 
+/* Bulle individuelle et paramètres d'animation */
 .bubble {
   position: absolute;
   bottom: -24px;
@@ -79,6 +85,7 @@
   animation: bubble-rise var(--bubble-duration) linear var(--bubble-delay) infinite;
 }
 
+/* Positions et vitesses des vingt-quatre bulles */
 .bubble:nth-child(1) {
   --bubble-x: 3%;
   --bubble-duration: 18s;
@@ -149,6 +156,78 @@
   --bubble-x: 95%;
   --bubble-duration: 29s;
   --bubble-delay: -17s;
+}
+
+.bubble:nth-child(13) {
+  --bubble-x: 10%;
+  --bubble-duration: 17s;
+  --bubble-delay: -9s;
+}
+
+.bubble:nth-child(14) {
+  --bubble-x: 18%;
+  --bubble-duration: 23s;
+  --bubble-delay: -15s;
+}
+
+.bubble:nth-child(15) {
+  --bubble-x: 28%;
+  --bubble-duration: 26s;
+  --bubble-delay: -6s;
+}
+
+.bubble:nth-child(16) {
+  --bubble-x: 38%;
+  --bubble-duration: 20s;
+  --bubble-delay: -12s;
+}
+
+.bubble:nth-child(17) {
+  --bubble-x: 48%;
+  --bubble-duration: 30s;
+  --bubble-delay: -23s;
+}
+
+.bubble:nth-child(18) {
+  --bubble-x: 58%;
+  --bubble-duration: 22s;
+  --bubble-delay: -10s;
+}
+
+.bubble:nth-child(19) {
+  --bubble-x: 68%;
+  --bubble-duration: 27s;
+  --bubble-delay: -18s;
+}
+
+.bubble:nth-child(20) {
+  --bubble-x: 78%;
+  --bubble-duration: 19s;
+  --bubble-delay: -3s;
+}
+
+.bubble:nth-child(21) {
+  --bubble-x: 88%;
+  --bubble-duration: 25s;
+  --bubble-delay: -20s;
+}
+
+.bubble:nth-child(22) {
+  --bubble-x: 92%;
+  --bubble-duration: 21s;
+  --bubble-delay: -7s;
+}
+
+.bubble:nth-child(23) {
+  --bubble-x: 15%;
+  --bubble-duration: 28s;
+  --bubble-delay: -22s;
+}
+
+.bubble:nth-child(24) {
+  --bubble-x: 82%;
+  --bubble-duration: 24s;
+  --bubble-delay: -14s;
 }
 
 @media (max-width: 600px) {

@@ -1,3 +1,4 @@
+/* Mouvement lent des halos ambiants */
 @keyframes ambient-drift {
   0%,
   100% {
@@ -9,6 +10,7 @@
   }
 }
 
+/* Apparition animée de la carte */
 @keyframes card-entrance {
   from {
     transform: translateY(12px) scale(0.985);
@@ -21,6 +23,7 @@
   }
 }
 
+/* Pulsation lumineuse de l'icône caméra */
 @keyframes camera-pulse {
   0%,
   100% {
@@ -40,6 +43,7 @@
   }
 }
 
+/* Pulsation du point rouge "en direct" */
 @keyframes status-pulse {
   0%,
   100% {
@@ -55,6 +59,7 @@
   }
 }
 
+/* Montée progressive des bulles */
 @keyframes bubble-rise {
   0% {
     transform: translate3d(0, 0, 0);
@@ -75,6 +80,7 @@
   }
 }
 
+/* Application des animations aux éléments décoratifs */
 .ambient--one {
   animation: ambient-drift 9s ease-in-out infinite;
 }

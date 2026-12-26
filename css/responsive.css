@@ -1,3 +1,4 @@
+/* Ajustements pour les écrans moyennement petits */
 @media (max-width: 420px) {
   .stage {
     padding-right: 16px;
@@ -11,6 +12,7 @@
 
 }
 
+/* Ajustements pour les très petits écrans */
 @media (max-width: 350px) {
   .stage {
     padding-right: 12px;
@@ -24,6 +26,7 @@
 
 }
 
+/* Adaptation aux écrans courts */
 @media (max-height: 650px) {
   .stage {
     min-height: 100vh;

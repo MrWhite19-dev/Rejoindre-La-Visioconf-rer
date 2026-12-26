@@ -1,0 +1,18 @@
+PROJET GENIELT — PAGE UNIQUE AVEC FORMULAIRE POPUP
+
+Le site utilise une seule page d'accueil : GenieLT\index.html.
+Le formulaire s'ouvre dans une fenêtre modale en cliquant sur « Rejoindre maintenant ».
+Les champs sont uniquement utilisés pour parcourir la démonstration : aucune donnée
+n'est envoyée à un serveur et rien n'est sauvegardé.
+
+DÉMARRAGE SOUS WINDOWS
+
+1. Ouvrir PowerShell dans le dossier contenant server.py.
+2. Installer Flask si nécessaire :
+   python -m pip install -r requirements.txt
+3. Démarrer le site :
+   python server.py
+4. Ouvrir http://127.0.0.1:5000/ dans le navigateur.
+
+Le serveur ne charge plus l'ancien backend Telegram. L'ancienne route API de
+transmission est désactivée et répond avec le statut HTTP 410.

@@ -1,3 +1,4 @@
+/* Fenêtre modale d'inscription */
 .registration-modal {
   width: min(100% - 32px, 430px);
   max-width: 430px;
@@ -19,12 +20,14 @@
   background: #fff;
 }
 
+/* Contenu intérieur de la modale */
 .registration-modal__panel {
   position: relative;
   padding: 34px 36px 26px;
   background: #fff;
 }
 
+/* Bouton de fermeture */
 .registration-modal__close {
   position: absolute;
   top: 13px;
@@ -46,6 +49,7 @@
   background: rgba(0, 0, 0, 0.06);
 }
 
+/* Logo et en-tête du formulaire */
 .registration-modal__brand {
   display: grid;
   width: 48px;
@@ -71,6 +75,7 @@
   text-align: center;
 }
 
+/* Pages successives du formulaire */
 .registration-step {
   display: none;
 }
@@ -93,6 +98,7 @@
 .registration-modal__description {
   margin: 10px 0 25px;
   color: #555;
+  /* Taille du texte des paragraphes dans la modale */
   font-size: 13px;
   line-height: 1.6;
   text-align: center;
@@ -110,6 +116,7 @@
   font-weight: 650;
 }
 
+/* Champs de saisie */
 .registration-step input {
   width: 100%;
   min-height: 50px;
@@ -139,6 +146,7 @@
   outline-offset: 3px;
 }
 
+/* Bouton principal du formulaire */
 .registration-modal__submit {
   width: 100%;
   min-height: 50px;
@@ -169,6 +177,7 @@
   font-size: 30px;
 }
 
+/* Information de confidentialité */
 .registration-modal__privacy {
   margin: 21px 0 0;
   color: #111;
@@ -177,6 +186,7 @@
   text-align: center;
 }
 
+/* Apparition progressive des étapes */
 @keyframes registration-appear {
   from {
     opacity: 0;
@@ -189,12 +199,14 @@
   }
 }
 
+/* Mise en page adaptée aux appareils mobiles */
 @media (max-width: 480px) {
   .registration-modal__panel {
     padding: 32px 23px 22px;
   }
 }
 
+/* Désactivation des animations si demandée par l'utilisateur */
 @media (prefers-reduced-motion: reduce) {
   .registration-step.is-active {
     animation: none;

@@ -1,3 +1,4 @@
+/* Variables globales et réglages de rendu */
 :root {
   color-scheme: dark;
   font-family: "DM Sans", "Segoe UI", sans-serif;
@@ -12,6 +13,7 @@
   --text: #f5f7fb;
 }
 
+/* Réinitialisation minimale commune */
 * {
   box-sizing: border-box;
 }
@@ -25,6 +27,7 @@ body {
   min-height: 100vh;
   margin: 0;
   background: var(--page);
+  font-family: "Manrope", "Segoe UI", sans-serif;
 }
 
 button {
@@ -37,6 +40,7 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+/* Conteneur principal de la page */
 .stage {
   position: relative;
   display: grid;
@@ -48,6 +52,7 @@ button:focus-visible {
   isolation: isolate;
 }
 
+/* Carte d'invitation */
 .invite-card {
   position: relative;
   z-index: 1;
@@ -55,6 +60,7 @@ button:focus-visible {
   overflow: hidden;
 }
 
+/* Contenu central de la carte */
 .invite-card__content {
   position: relative;
   z-index: 1;
@@ -66,6 +72,7 @@ button:focus-visible {
   text-align: center;
 }
 
+/* Identité vidéo et indicateur en direct */
 .invite-card__identity {
   display: flex;
   min-height: 77px;
@@ -107,6 +114,7 @@ button:focus-visible {
   border-radius: 50%;
 }
 
+/* Texte du titre principal */
 .invite-card h1 {
   margin: 0;
   color: var(--text);
@@ -117,14 +125,17 @@ button:focus-visible {
   line-height: 1.22;
 }
 
+/* Description de la session */
 .invite-card__description {
   margin: 13px 0 0;
   color: #9aa4b4;
-  font-size: 13px;
+  /* Taille du texte du paragraphe principal */
+  font-size: 20px;
   font-weight: 400;
   line-height: 1.72;
 }
 
+/* Bouton pour rejoindre la réunion */
 .join-button {
   display: inline-flex;
   min-width: 181px;
@@ -153,6 +164,7 @@ button:focus-visible {
   fill: currentColor;
 }
 
+/* Statut des participants */
 .participant-status {
   display: inline-flex;
   align-items: center;
@@ -177,6 +189,7 @@ button:focus-visible {
   font-weight: 800;
 }
 
+/* Indication "en ligne" en bas de page */
 .page-note {
   position: absolute;
   z-index: 1;

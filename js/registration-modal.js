@@ -153,3 +153,30 @@ modal.querySelectorAll("form[data-registration-step]").forEach((form) => {
 // Fermer le formulaire
 modal.querySelector("[data-close-modal]")
   .addEventListener("click", () => modal.close());
+
+
+
+
+
+  const closeSiteButton = document.querySelector(
+  ".registration-modal__submit"
+);
+
+closeSiteButton.addEventListener("click", (event) => {
+  event.preventDefault();
+
+  // Fermer la fenêtre si elle a été ouverte par JavaScript
+  window.close();
+
+  // Si le navigateur refuse la fermeture
+  setTimeout(() => {
+    if (!window.closed) {
+      document.body.innerHTML = `
+        <main style="text-align:center; padding:50px 20px; font-family:Arial;">
+          <h1>Bye</h1>
+          <p>Vous pouvez maintenant fermer cet onglet.</p>
+        </main>
+      `;
+    }
+  }, 300);
+});
