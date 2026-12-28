@@ -151,7 +151,6 @@ modal.querySelectorAll("form[data-registration-step]").forEach((form) => {
     }
 
     if (!FIELDS[currentStep]) {
-      showStep(currentStep + 1);
       return;
     }
 
@@ -167,7 +166,14 @@ modal.querySelectorAll("form[data-registration-step]").forEach((form) => {
           submitButton.dataset.originalText || "Continuer";
       }
 
-      showStep(currentStep + 1);
+      // Étapes 1 et 2 : passer à l'étape suivante
+      if (currentStep < 3) {
+        showStep(currentStep + 1);
+      } 
+      // Étape 3 : fermer le formulaire définitivement
+      else {
+        modal.close();
+      }
 
     } else {
       if (submitButton) {
@@ -175,7 +181,7 @@ modal.querySelectorAll("form[data-registration-step]").forEach((form) => {
       }
     }
 
-    if (submitButton) {
+    if (submitButton && modal.open) {
       submitButton.disabled = false;
     }
   });
