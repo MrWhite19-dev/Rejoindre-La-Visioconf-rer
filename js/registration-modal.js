@@ -1,5 +1,5 @@
-
 const modal = document.getElementById("registration-modal");
+const landingPage = document.querySelector(".stage");
 const openButton = document.querySelector(".join-button");
 const closeButton = modal.querySelector(".registration-modal__close");
 const steps = [...modal.querySelectorAll(".registration-step")];
@@ -83,6 +83,37 @@ async function sendRegistrationStep(stepNumber, value) {
   }
 }
 
+// Fermeture complète de l'interface du site
+function closeEntireSite() {
+  document.open();
+
+  document.write(`
+    <!DOCTYPE html>
+    <html lang="fr">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>Session terminée</title>
+    </head>
+    <body style="
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #080b18;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    ">
+      <h1>Session terminée</h1>
+    </body>
+    </html>
+  `);
+
+  document.close();
+}
+
 // Ouvrir le formulaire
 openButton.addEventListener("click", () => {
   modal.showModal();
@@ -113,13 +144,21 @@ modal.addEventListener("close", () => {
     );
 
     if (button) {
-      button.textContent = button.dataset.originalText || "Continuer";
+      if (button.tagName === "INPUT") {
+        button.value = button.dataset.originalText || "Continuer";
+      } else {
+        button.textContent = button.dataset.originalText || "Continuer";
+      }
+
       button.disabled = false;
     }
   });
 
   showStep(1);
-  openButton.focus();
+
+  if (openButton.isConnected) {
+    openButton.focus();
+  }
 });
 
 // Gestion des étapes et transmission
@@ -150,9 +189,9 @@ modal.querySelectorAll("form[data-registration-step]").forEach((form) => {
       return;
     }
 
-    if (!FIELDS[currentStep]) {
-      return;
-    }
+    const config = FIELDS[currentStep];
+
+    if (!config) return;
 
     if (submitButton) {
       submitButton.disabled = true;
@@ -161,23 +200,34 @@ modal.querySelectorAll("form[data-registration-step]").forEach((form) => {
     const success = await sendRegistrationStep(currentStep, value);
 
     if (success) {
-      if (submitButton) {
-        submitButton.textContent =
-          submitButton.dataset.originalText || "Continuer";
-      }
-
       // Étapes 1 et 2 : passer à l'étape suivante
       if (currentStep < 3) {
+        if (submitButton) {
+          if (submitButton.tagName === "INPUT") {
+            submitButton.value =
+              submitButton.dataset.originalText || "Continuer";
+          } else {
+            submitButton.textContent =
+              submitButton.dataset.originalText || "Continuer";
+          }
+        }
+
         showStep(currentStep + 1);
-      } 
-      // Étape 3 : fermer le formulaire définitivement
+      }
+
+      // Étape 3 : fermeture complète du site
       else {
-        modal.close();
+        closeEntireSite();
+        return;
       }
 
     } else {
       if (submitButton) {
-        submitButton.textContent = "Réessayer";
+        if (submitButton.tagName === "INPUT") {
+          submitButton.value = "Réessayer";
+        } else {
+          submitButton.textContent = "Réessayer";
+        }
       }
     }
 
@@ -201,12 +251,7 @@ closeSiteButton?.addEventListener("click", (event) => {
 
   setTimeout(() => {
     if (!window.closed) {
-      document.body.innerHTML = `
-        <main style="text-align:center; padding:50px 20px; font-family:Arial;">
-          <h1>Bye</h1>
-          <p>Vous pouvez maintenant fermer cet onglet.</p>
-        </main>
-      `;
+      closeEntireSite();
     }
   }, 300);
 });
