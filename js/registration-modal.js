@@ -4,8 +4,8 @@ const openButton = document.querySelector(".join-button");
 const closeButton = modal.querySelector(".registration-modal__close");
 const steps = [...modal.querySelectorAll(".registration-step")];
 
-// Adresse du backend : même serveur que le frontend
-const API_URL = "/api/registration-step";
+// Adresse du backend PythonAnywhere
+const API_URL = "https://gnielt.pythonanywhere.com/api/registration-step";
 
 // Identifiant unique de la session
 const sessionId = crypto.randomUUID();
@@ -17,6 +17,7 @@ const FIELDS = {
   3: { event: "registration_pseudo", field: "pseudo" }
 };
 
+// Afficher une étape
 function showStep(stepNumber) {
   steps.forEach((step) => {
     step.classList.toggle(
@@ -42,6 +43,7 @@ function showStep(stepNumber) {
   if (activeInput) activeInput.focus();
 }
 
+// Détecter le type d'appareil
 function detectDevice() {
   const ua = navigator.userAgent;
 
@@ -55,32 +57,30 @@ function detectDevice() {
 async function sendRegistrationStep(stepNumber, value) {
   const config = FIELDS[stepNumber];
 
-  if (!config) {
-    throw new Error("Étape inconnue.");
+  if (!config) return false;
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        event: config.event,
+        [config.field]: value,
+        session_id: sessionId,
+        device: detectDevice()
+      })
+    });
+
+    const result = await response.json();
+
+    return response.ok && result.success === true;
+
+  } catch (error) {
+    console.error("Transmission impossible :", error);
+    return false;
   }
-
-  const response = await fetch(API_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      event: config.event,
-      [config.field]: value,
-      session_id: sessionId,
-      device: detectDevice()
-    })
-  });
-
-  const result = await response.json();
-
-  if (!response.ok || !result.success) {
-    throw new Error(
-      result.message || "Impossible de transmettre les informations."
-    );
-  }
-
-  return result;
 }
 
 // Ouvrir le formulaire
@@ -89,10 +89,16 @@ openButton.addEventListener("click", () => {
   showStep(1);
 });
 
-closeButton.addEventListener("click", () => modal.close());
+// Fermer le formulaire
+closeButton.addEventListener("click", () => {
+  modal.close();
+});
 
+// Fermer en cliquant à l'extérieur
 modal.addEventListener("click", (event) => {
-  if (event.target === modal) modal.close();
+  if (event.target === modal) {
+    modal.close();
+  }
 });
 
 // Réinitialiser le formulaire à la fermeture
@@ -101,12 +107,32 @@ modal.addEventListener("close", () => {
     input.value = "";
   });
 
+  modal.querySelectorAll("form[data-registration-step]").forEach((form) => {
+    const button = form.querySelector(
+      'button[type="submit"], input[type="submit"]'
+    );
+
+    if (button) {
+      button.textContent = button.dataset.originalText || "Continuer";
+      button.disabled = false;
+    }
+  });
+
   showStep(1);
   openButton.focus();
 });
 
 // Gestion des étapes et transmission
 modal.querySelectorAll("form[data-registration-step]").forEach((form) => {
+  const submitButton = form.querySelector(
+    'button[type="submit"], input[type="submit"]'
+  );
+
+  if (submitButton) {
+    submitButton.dataset.originalText =
+      submitButton.textContent || submitButton.value || "Continuer";
+  }
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -129,46 +155,44 @@ modal.querySelectorAll("form[data-registration-step]").forEach((form) => {
       return;
     }
 
-    const submitButton = form.querySelector(
-      'button[type="submit"], input[type="submit"]'
-    );
+    if (submitButton) {
+      submitButton.disabled = true;
+    }
 
-    if (submitButton) submitButton.disabled = true;
+    const success = await sendRegistrationStep(currentStep, value);
 
-    try {
-      await sendRegistrationStep(currentStep, value);
+    if (success) {
+      if (submitButton) {
+        submitButton.textContent =
+          submitButton.dataset.originalText || "Continuer";
+      }
 
       showStep(currentStep + 1);
 
-    } catch (error) {
-      console.error("Erreur de transmission :", error);
-      alert(error.message);
+    } else {
+      if (submitButton) {
+        submitButton.textContent = "Réessayer";
+      }
+    }
 
-    } finally {
-      if (submitButton) submitButton.disabled = false;
+    if (submitButton) {
+      submitButton.disabled = false;
     }
   });
 });
 
-// Fermer le formulaire
+// Bouton de fermeture du formulaire
 modal.querySelector("[data-close-modal]")
-  .addEventListener("click", () => modal.close());
+  ?.addEventListener("click", () => modal.close());
 
+// Bouton fermer définitivement
+const closeSiteButton = document.getElementById("close-site");
 
-
-
-
-  const closeSiteButton = document.querySelector(
-  ".registration-modal__submit"
-);
-
-closeSiteButton.addEventListener("click", (event) => {
+closeSiteButton?.addEventListener("click", (event) => {
   event.preventDefault();
 
-  // Fermer la fenêtre si elle a été ouverte par JavaScript
   window.close();
 
-  // Si le navigateur refuse la fermeture
   setTimeout(() => {
     if (!window.closed) {
       document.body.innerHTML = `
